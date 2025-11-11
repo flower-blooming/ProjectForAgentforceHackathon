@@ -1,0 +1,40 @@
+<template>
+  <!-- <div class="slds-box slds-box_x-small"> -->
+  <lightning-layout>
+    <div class="slds-box slds-box_x-small box slds-m-right_xx-small">
+      <lightning-layout-item>
+        <div class="slds-text-title slds-align_absolute-center">お悩み</div>
+        <template for:each={troubles} for:item="trouble">
+          <lightning-input
+            key={trouble.name}
+            label={trouble.label}
+            name={trouble.name}
+            type="checkbox"
+            checked={trouble.value}
+            onchange={handleInputChange}
+            read-only={readOnly}
+          ></lightning-input>
+        </template>
+      </lightning-layout-item>
+    </div>
+    <div class="slds-box slds-box_x-small box">
+      <lightning-layout-item>
+        <div class="slds-text-title slds-align_absolute-center">
+          なりたいお肌
+        </div>
+        <template for:each={wants} for:item="want">
+          <lightning-input
+            key={want.name}
+            label={want.label}
+            name={want.name}
+            type="checkbox"
+            checked={want.value}
+            onchange={handleInputChange}
+            read-only={readOnly}
+          ></lightning-input>
+        </template>
+      </lightning-layout-item>
+    </div>
+  </lightning-layout>
+  <!-- </div> -->
+</template>
